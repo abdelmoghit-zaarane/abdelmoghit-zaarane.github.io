@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Arabic RTL Layout & Strict LTR Scientific Citation Integrity
+   ========================================================================== */
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+  line-height: 1.8;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] .brand-text {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  line-height: 1.42;
+}
+
+html[lang="ar"] .section-tag,
+html[lang="ar"] .hero-eyebrow,
+html[lang="ar"] .domains-heading,
+html[lang="ar"] .axis-code,
+html[lang="ar"] .filter-group-label,
+html[lang="ar"] .supervision-eyebrow,
+html[lang="ar"] .contact-profiles-heading,
+html[lang="ar"] .program-badge,
+html[lang="ar"] .course-inline-badge,
+html[lang="ar"] .impact-badge {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .section-tag,
+html[lang="ar"] .hero-eyebrow,
+html[lang="ar"] .domains-heading,
+html[lang="ar"] .axis-code,
+html[lang="ar"] .filter-group-label,
+html[lang="ar"] .supervision-eyebrow,
+html[lang="ar"] .contact-profiles-heading {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* Enforce Strict LTR Formatting on All Bibliographic & Technical Blocks */
+html[dir="rtl"] .pub-citation,
+html[dir="rtl"] .pub-title,
+html[dir="rtl"] .pub-authors,
+html[dir="rtl"] .pub-venue,
+html[dir="rtl"] .bibtex-block,
+html[dir="rtl"] .contact-email-display {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  text-align: left !important;
+}
+
+html[dir="rtl"] .pub-title {
+  font-family: var(--font-serif);
+  line-height: 1.4;
+}
+
+html[dir="rtl"] .pub-authors,
+html[dir="rtl"] .pub-venue {
+  font-family: var(--font-sans);
+}
+
+html[dir="rtl"] .service-name {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
