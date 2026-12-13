@@ -217,7 +217,7 @@ window.I18N_DATA = {
           detail: "International Conference on Advanced Engineering and Smart Systems"
         },
         {
-          name: "ACDSA 2027 (2027)",
+          name: "ACDSA 2027",
           role: "Certified Reviewer",
           detail: "International Conference on Artificial Intelligence, Computer, Data Sciences, and Applications"
         },
@@ -227,8 +227,8 @@ window.I18N_DATA = {
           detail: "International Conference on Innovative Research in Applied Science, Engineering and Technology"
         },
         {
-          name: "JSIIA (2025–2026)",
-          role: "Session Chair & Reviewer (2025), Reviewer (2026)",
+          name: "JSIIA (2024–2026)",
+          role: "Reviewer (2026), Session Chair & Reviewer (2025), Scientific Committee Member (2024)",
           detail: "International Days of Engineering Sciences and Artificial Intelligence"
         },
         {
@@ -237,14 +237,19 @@ window.I18N_DATA = {
           detail: "1st Edition, Casablanca"
         },
         {
-          name: "ICEGC 2025 (2025)",
+          name: "ICEGC 2025",
           role: "Scientific / Program Committee Member",
           detail: "4th International Conference on Energy and Green Computing"
         },
         {
           name: "ISAECT (2022, 2024)",
-          role: "Technical Program Committee Member & Reviewer (2024), Organizing Committee Member (2022)",
+          role: "Technical Program Committee Member & Reviewer (2024); Technical Program Committee Member, Organizing Committee Member & Panel Session Chair (2022)",
           detail: "International Symposium on Advanced Electrical and Communication Technologies"
+        },
+        {
+          name: "RNJCP (2021, 2024)",
+          role: "Scientific & Organizing Committee Member (2024), Organizing Committee Member (2021)",
+          detail: "National Meeting of Young Researchers in Physics (RNJCP) — FSBM, Casablanca"
         }
       ]
     },
@@ -490,7 +495,7 @@ window.I18N_DATA = {
           detail: "International Conference on Advanced Engineering and Smart Systems"
         },
         {
-          name: "ACDSA 2027 (2027)",
+          name: "ACDSA 2027",
           role: "Évaluateur certifié",
           detail: "International Conference on Artificial Intelligence, Computer, Data Sciences, and Applications"
         },
@@ -500,8 +505,8 @@ window.I18N_DATA = {
           detail: "International Conference on Innovative Research in Applied Science, Engineering and Technology"
         },
         {
-          name: "JSIIA (2025–2026)",
-          role: "Président de session et évaluateur (2025), évaluateur (2026)",
+          name: "JSIIA (2024–2026)",
+          role: "Évaluateur (2026), président de session et évaluateur (2025), membre du comité scientifique (2024)",
           detail: "Journées Internationales des Sciences de l'Ingénieur et de l'Intelligence Artificielle"
         },
         {
@@ -510,14 +515,19 @@ window.I18N_DATA = {
           detail: "1re édition, Casablanca"
         },
         {
-          name: "ICEGC 2025 (2025)",
+          name: "ICEGC 2025",
           role: "Membre du comité scientifique et de programme",
           detail: "4th International Conference on Energy and Green Computing"
         },
         {
           name: "ISAECT (2022, 2024)",
-          role: "Membre du comité technique de programme et évaluateur (2024), membre du comité d'organisation (2022)",
+          role: "Membre du comité technique de programme et évaluateur (2024) ; membre du comité technique de programme, membre du comité d'organisation et président de session (2022)",
           detail: "International Symposium on Advanced Electrical and Communication Technologies"
+        },
+        {
+          name: "RNJCP (2021, 2024)",
+          role: "Membre des comités scientifique et d'organisation (2024), membre du comité d'organisation (2021)",
+          detail: "Rencontre Nationale des Jeunes Chercheurs en Physique (RNJCP) — FSBM, Casablanca"
         }
       ]
     },
@@ -763,7 +773,7 @@ window.I18N_DATA = {
           detail: "المؤتمر الدولي للهندسة المتقدمة والأنظمة الذكية"
         },
         {
-          name: "ACDSA 2027 (2027)",
+          name: "ACDSA 2027",
           role: "محكّم معتمد",
           detail: "المؤتمر الدولي للذكاء الاصطناعي وعلوم الحاسوب والبيانات وتطبيقاتها"
         },
@@ -773,8 +783,8 @@ window.I18N_DATA = {
           detail: "المؤتمر الدولي للبحث المبتكر في العلوم التطبيقية والهندسة والتكنولوجيا"
         },
         {
-          name: "JSIIA (2025–2026)",
-          role: "رئيس جلسة ومحكّم (2025)، ومحكّم (2026)",
+          name: "JSIIA (2024–2026)",
+          role: "محكّم (2026)، ورئيس جلسة ومحكّم (2025)، وعضو اللجنة العلمية (2024)",
           detail: "الأيام الدولية لعلوم الهندسة والذكاء الاصطناعي"
         },
         {
@@ -783,14 +793,19 @@ window.I18N_DATA = {
           detail: "الدورة الأولى، الدار البيضاء"
         },
         {
-          name: "ICEGC 2025 (2025)",
+          name: "ICEGC 2025",
           role: "عضو اللجنة العلمية ولجنة البرنامج",
           detail: "المؤتمر الدولي الرابع للطاقة والحوسبة الخضراء"
         },
         {
           name: "ISAECT (2022, 2024)",
-          role: "عضو اللجنة التقنية للبرنامج ومحكّم (2024)، وعضو اللجنة التنظيمية (2022)",
+          role: "عضو اللجنة التقنية للبرنامج ومحكّم (2024)؛ وعضو اللجنة التقنية للبرنامج وعضو اللجنة التنظيمية ورئيس جلسة نقاش (2022)",
           detail: "الندوة الدولية للتقنيات المتقدمة في الكهرباء والاتصالات"
+        },
+        {
+          name: "RNJCP (2021, 2024)",
+          role: "عضو اللجنة العلمية واللجنة التنظيمية (2024)، وعضو اللجنة التنظيمية (2021)",
+          detail: "الملتقى الوطني للباحثين الشباب في الفيزياء (RNJCP) — كلية العلوم بن مسيك، الدار البيضاء"
         }
       ]
     },
