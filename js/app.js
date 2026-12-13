@@ -320,6 +320,15 @@
           pub.impactBadge ||
           "Featured";
         var toggleLabel = isBibOpen ? pDict.actions.hideBibtex : pDict.actions.toggleBibtex;
+        var doiBtnHtml = "";
+        if (pub.doi) {
+          var doiHref = "https://doi.org/" + encodeURIComponent(pub.doi).replace(/%2F/gi, "/");
+          doiBtnHtml =
+            '<a class="pub-btn pub-btn-featured" href="' + escapeHtml(doiHref) + '" target="_blank" rel="noopener noreferrer" dir="ltr">' +
+              '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
+              "<span>" + escapeHtml(pDict.actions.doiLink) + "</span>" +
+            "</a>";
+        }
 
         return (
           '<article class="featured-card">' +
@@ -346,6 +355,7 @@
                 '<button type="button" class="pub-btn pub-btn-featured" data-toggle-bibtex="' + escapeHtml(drawerKey) + '" aria-expanded="' + (isBibOpen ? "true" : "false") + '">' +
                   "<span>" + escapeHtml(toggleLabel) + "</span>" +
                 "</button>" +
+                doiBtnHtml +
               "</div>" +
               '<div class="bibtex-drawer" id="drawer-' + escapeHtml(drawerKey) + '"' + (isBibOpen ? "" : " hidden") + ">" +
                 '<pre class="bibtex-block" dir="ltr"><code>' + escapeHtml(pub.bibtex) + "</code></pre>" +
