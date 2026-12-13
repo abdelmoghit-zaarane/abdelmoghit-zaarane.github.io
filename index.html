@@ -32,17 +32,21 @@
   <!-- Pre-hydration Language & Theme Init (prevents flash) -->
   <script>
     (function () {
+      var savedLang = null;
+      var savedTheme = null;
       try {
-        var savedLang = localStorage.getItem("az_lang");
-        var lang = (savedLang === "fr" || savedLang === "ar" || savedLang === "en") ? savedLang : "en";
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-        var savedTheme = localStorage.getItem("az_theme");
-        if (savedTheme === "dark" || savedTheme === "light") {
-          document.documentElement.setAttribute("data-theme", savedTheme);
-        }
+        savedLang = localStorage.getItem("az_lang");
+        savedTheme = localStorage.getItem("az_theme");
       } catch (e) {}
+
+      var lang = (savedLang === "fr" || savedLang === "ar" || savedLang === "en") ? savedLang : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      var theme = (savedTheme === "dark" || savedTheme === "light")
+        ? savedTheme
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
 
