@@ -570,18 +570,89 @@
      Language & Theme Management
      ------------------------------------------------------------------------ */
 
-  function applyLanguage(lang) {
-    if (lang !== "en" && lang !== "fr" && lang !== "ar") {
-      lang = "en";
+  function normalizeLangCode(code) {
+    if (!code) return null;
+    var primary = String(code).trim().toLowerCase().split(/[-_]/)[0];
+    if (primary === "en" || primary === "fr" || primary === "ar") {
+      return primary;
     }
+    return null;
+  }
+
+  function getUrlLangOverride() {
+    var found = null;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      params.forEach(function (val, key) {
+        if (!found && key.toLowerCase() === "lang") {
+          found = normalizeLangCode(val);
+        }
+      });
+    } catch (e) {}
+    return found;
+  }
+
+  function getSavedLanguage() {
+    try {
+      return normalizeLangCode(localStorage.getItem("az_lang"));
+    } catch (e) {}
+    return null;
+  }
+
+  function detectBrowserLanguage() {
+    try {
+      var langs =
+        Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : navigator.language
+            ? [navigator.language]
+            : [];
+      for (var i = 0; i < langs.length; i++) {
+        var match = normalizeLangCode(langs[i]);
+        if (match) return match;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function resolveInitialLanguage() {
+    return (
+      getUrlLangOverride() ||
+      getSavedLanguage() ||
+      detectBrowserLanguage() ||
+      normalizeLangCode(window.__AZ_INITIAL_LANG) ||
+      "en"
+    );
+  }
+
+  function clearUrlLangParam() {
+    try {
+      var url = new URL(window.location.href);
+      var removed = false;
+      Array.from(url.searchParams.keys()).forEach(function (key) {
+        if (key.toLowerCase() === "lang") {
+          url.searchParams.delete(key);
+          removed = true;
+        }
+      });
+      if (removed && window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    } catch (e) {}
+  }
+
+  function applyLanguage(lang, persist) {
+    lang = normalizeLangCode(lang) || "en";
     state.lang = lang;
 
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-    try {
-      localStorage.setItem("az_lang", lang);
-    } catch (e) {}
+    if (persist) {
+      try {
+        localStorage.setItem("az_lang", lang);
+      } catch (e) {}
+    }
 
     var dict = getDict();
 
@@ -636,6 +707,8 @@
       renderFilterControls(dict);
       renderPublicationsList(dict);
     }
+
+    document.documentElement.classList.remove("i18n-loading");
   }
 
   function getSavedTheme() {
@@ -691,12 +764,13 @@
      ------------------------------------------------------------------------ */
 
   function bindEvents() {
-    // Language Buttons
+    // Language Buttons (manual selection persists to localStorage & clears ?lang= override)
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var targetLang = btn.getAttribute("data-lang");
-        if (targetLang && targetLang !== state.lang) {
-          applyLanguage(targetLang);
+        var targetLang = normalizeLangCode(btn.getAttribute("data-lang"));
+        if (targetLang) {
+          clearUrlLangParam();
+          applyLanguage(targetLang, true);
         }
       });
     });
@@ -921,7 +995,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initThemeSync();
     bindEvents();
-    applyLanguage(state.lang);
+    applyLanguage(resolveInitialLanguage(), false);
     initScrollSpy();
     loadPublications();
   });

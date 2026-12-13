@@ -121,6 +121,10 @@ body {
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
+html.i18n-loading body {
+  opacity: 0;
+}
+
 h1,
 h2,
 h3,

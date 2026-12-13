@@ -265,7 +265,8 @@ window.I18N_DATA = {
       emailHeading: "Official Institutional Email",
       copyEmailBtn: "Copy Email",
       sendEmailBtn: "Send Email",
-      profilesHeading: "Verified Academic Identifiers"
+      profilesHeading: "Verified Academic Identifiers",
+      linkedinAria: "LinkedIn profile — Prof. Abdelmoghit Zaarane"
     },
     footer: {
       copyright: "© 2026 Prof. Abdelmoghit Zaarane, PhD. All rights reserved.",
@@ -543,7 +544,8 @@ window.I18N_DATA = {
       emailHeading: "Courriel Institutionnel Officiel",
       copyEmailBtn: "Copier le courriel",
       sendEmailBtn: "Envoyer un courriel",
-      profilesHeading: "Identifiants Académiques Officiels"
+      profilesHeading: "Identifiants Académiques Officiels",
+      linkedinAria: "Profil LinkedIn — Pr. Abdelmoghit Zaarane"
     },
     footer: {
       copyright: "© 2026 Pr. Abdelmoghit Zaarane, PhD. Tous droits réservés.",
@@ -821,7 +823,8 @@ window.I18N_DATA = {
       emailHeading: "البريد الإلكتروني المؤسسي الرسمي",
       copyEmailBtn: "نسخ البريد",
       sendEmailBtn: "مراسلة مباشرة",
-      profilesHeading: "الحسابات والمعرّفات العلمية الرسمية"
+      profilesHeading: "الحسابات والمعرّفات العلمية الرسمية",
+      linkedinAria: "الملف الشخصي على LinkedIn — الأستاذ عبدالمغيث زعران"
     },
     footer: {
       copyright: "© 2026 الأستاذ عبدالمغيث زعران. جميع الحقوق محفوظة.",
